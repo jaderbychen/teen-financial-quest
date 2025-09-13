@@ -185,11 +185,11 @@ const LongTermPlan = () => {
                         <Popover>
                           <PopoverTrigger asChild>
                             <Button
-                              variant="ghost"
+                              variant="outline"
                               size="sm"
-                              className="p-1 h-6 w-6 opacity-60 hover:opacity-100 transition-opacity"
+                              className="text-xs px-2 py-1 h-auto opacity-80 hover:opacity-100 transition-opacity"
                             >
-                              <HelpCircle className="w-4 h-4" />
+                              Learn about it
                             </Button>
                           </PopoverTrigger>
                           <PopoverContent align="start" side="bottom" className="z-[9999] w-80 p-3">
