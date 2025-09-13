@@ -83,11 +83,11 @@ const Index = () => {
               {/* CTA Button */}
               <div className="mt-12 space-y-4">
                 <Button 
-                  onClick={() => navigate(user ? "/dashboard" : "/auth")}
+                  onClick={() => navigate("/challenge")}
                   size="lg"
                   className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold shadow-glow transform transition-all hover:scale-105"
                 >
-                  {user ? "Go to Dashboard ✨" : "Start Your Journey with Alan ✨"}
+                  Talk to Alan🎤
                 </Button>
                 {!user && (
                   <p className="text-white/80 text-sm">
