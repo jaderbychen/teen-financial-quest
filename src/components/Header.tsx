@@ -28,10 +28,10 @@ const Header = ({
   };
 
   const handleTabClick = (value: string) => {
-    // Navigate to the main page and pass tab state via URL params
+    // Navigate to the dashboard page and pass tab state via URL params
     const searchParams = new URLSearchParams();
     searchParams.set('tab', value);
-    navigate(`/?${searchParams.toString()}`);
+    navigate(`/dashboard?${searchParams.toString()}`);
   };
 
   const getCurrentTab = () => {
@@ -72,17 +72,19 @@ const Header = ({
           <span className="font-bold text-lg">Finance Buddy</span>
         </div>
         
-        {/* Navigation Tabs */}
-        <Tabs value={getCurrentTab()} onValueChange={handleTabClick} className="w-auto">
-          <TabsList className="grid grid-cols-2 h-10 p-1 bg-card border shadow-sm">
-            <TabsTrigger value="dashboard" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
-              🎯 Dashboard
-            </TabsTrigger>
-            <TabsTrigger value="education" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
-              📚 Education
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+        {/* Navigation Tabs - only show for authenticated users */}
+        {user && (
+          <Tabs value={getCurrentTab()} onValueChange={handleTabClick} className="w-auto">
+            <TabsList className="grid grid-cols-2 h-10 p-1 bg-card border shadow-sm">
+              <TabsTrigger value="dashboard" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
+                🎯 Dashboard
+              </TabsTrigger>
+              <TabsTrigger value="education" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
+                📚 Education
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        )}
         
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -107,7 +109,7 @@ const Header = ({
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate('/')}>
+            <DropdownMenuItem onClick={() => navigate('/dashboard')}>
               <User className="mr-2 h-4 w-4" />
               <span>Dashboard</span>
             </DropdownMenuItem>

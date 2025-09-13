@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import Index from "./pages/Index";
+import AppPage from "./pages/App";
 import FinanceChallenge from "./pages/FinanceChallenge";
 import ChallengeAnalysis from "./pages/ChallengeAnalysis";
 import LongTermPlan from "./pages/LongTermPlan";
@@ -17,11 +18,11 @@ const queryClient = new QueryClient();
 const router = createBrowserRouter(
   [
     { path: "/", element: <Index /> },
+    { path: "/dashboard", element: <AppPage /> },
     { path: "/auth", element: <Auth /> },
     { path: "/challenge", element: <FinanceChallenge /> },
     { path: "/analysis", element: <ChallengeAnalysis /> },
     { path: "/plan", element: <LongTermPlan /> },
-    { path: "/dashboard", element: <Dashboard /> },
     { path: "*", element: <NotFound /> },
   ],
   { future: { v7_relativeSplatPath: true } }
