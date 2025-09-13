@@ -36,13 +36,13 @@ const FinanceChallenge = () => {
       <div className="container max-w-2xl mx-auto">
         <Card className="p-8 shadow-card">
           {/* Alan Character */}
-          <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-4 mb-8">
             <img 
               src={alanCharacter} 
               alt="Alan" 
-              className="w-24 h-24 mx-auto mb-4 animate-float"
+              className="w-24 h-24 animate-float"
             />
-            <div className="relative inline-block">
+            <div className="relative">
               <div className="bg-secondary px-6 py-3 rounded-2xl">
                 <p className="text-lg font-medium text-secondary-foreground">
                   "Hey there! I'm Alan, your finance buddy! 🌟"
