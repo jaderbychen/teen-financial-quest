@@ -1,9 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { LogOut, User, Settings } from 'lucide-react';
 import alanCharacter from '@/assets/alan-character.png';
 interface HeaderProps {
@@ -20,16 +21,31 @@ const Header = ({
     profile
   } = useProfile();
   const navigate = useNavigate();
+  const location = useLocation();
   const handleSignOut = async () => {
     await signOut();
     navigate('/');
   };
+
+  const handleTabChange = (value: string) => {
+    // Navigate to the main page with tab state managed internally
+    navigate('/');
+    // Dispatch custom event to notify the Index component of tab change
+    window.dispatchEvent(new CustomEvent('tabChange', { detail: value }));
+  };
+
+  const getCurrentTab = () => {
+    // Since tabs are managed internally in Index component, default to dashboard
+    return 'dashboard';
+  };
+
   const getUserDisplayName = () => {
     if (profile?.display_name) return profile.display_name;
     if (user?.user_metadata?.display_name) return user.user_metadata.display_name;
     if (user?.email) return user.email.split('@')[0];
     return 'User';
   };
+
   const getUserInitials = () => {
     const displayName = getUserDisplayName();
     return displayName.slice(0, 2).toUpperCase();
@@ -54,6 +70,18 @@ const Header = ({
           <img src={alanCharacter} alt="Alan" className="w-8 h-8" />
           <span className="font-bold text-lg">Finance Buddy</span>
         </div>
+        
+        {/* Navigation Tabs */}
+        <Tabs value={getCurrentTab()} onValueChange={handleTabChange} className="w-auto">
+          <TabsList className="grid grid-cols-2 h-10 p-1 bg-card border shadow-sm">
+            <TabsTrigger value="dashboard" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
+              🎯 Dashboard
+            </TabsTrigger>
+            <TabsTrigger value="education" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
+              📚 Education
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
         
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

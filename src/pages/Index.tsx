@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Dashboard from "@/pages/Dashboard";
 import EducationContent from "@/components/EducationContent";
@@ -11,6 +12,17 @@ import alanCharacter from "@/assets/alan-character.png";
 const Index = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState("dashboard");
+
+  // Listen for tab change events from header
+  useEffect(() => {
+    const handleTabChange = (event: CustomEvent) => {
+      setActiveTab(event.detail);
+    };
+    
+    window.addEventListener('tabChange', handleTabChange as EventListener);
+    return () => window.removeEventListener('tabChange', handleTabChange as EventListener);
+  }, []);
 
   // If user is not authenticated, show the landing page
   if (!user) {
@@ -93,42 +105,12 @@ const Index = () => {
     );
   }
 
-  // If user is authenticated, show the main dashboard with tabs
+  // If user is authenticated, show the main dashboard with content based on active tab
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <div className="container mx-auto px-4 py-8">
-        {/* Header with Navigation */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <img 
-              src={alanCharacter} 
-              alt="Alan - Your Finance Assistant" 
-              className="w-16 h-16 animate-float drop-shadow-glow rounded-full"
-            />
-            <div>
-              <h1 className="text-2xl font-bold">Finance Buddy</h1>
-              <p className="text-muted-foreground text-sm">
-                Continue your financial journey with Alan
-              </p>
-            </div>
-          </div>
-          
-          {/* Navigation Tabs */}
-          <Tabs defaultValue="dashboard" className="w-auto">
-            <TabsList className="grid grid-cols-2 h-12 p-1 bg-card border shadow-lg">
-              <TabsTrigger value="dashboard" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
-                🎯 Dashboard
-              </TabsTrigger>
-              <TabsTrigger value="education" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
-                📚 Education
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
-        </div>
-
-        {/* Tab Content */}
-        <Tabs defaultValue="dashboard" className="w-full">
+        <Tabs value={activeTab} className="w-full">
           <TabsContent value="dashboard" className="mt-6">
             <Dashboard />
           </TabsContent>
