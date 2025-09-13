@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import FinanceChallenge from "./pages/FinanceChallenge";
 import ChallengeAnalysis from "./pages/ChallengeAnalysis";
 import LongTermPlan from "./pages/LongTermPlan";
+import Dashboard from "./pages/Dashboard";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/challenge" element={<FinanceChallenge />} />
             <Route path="/analysis" element={<ChallengeAnalysis />} />
             <Route path="/plan" element={<LongTermPlan />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

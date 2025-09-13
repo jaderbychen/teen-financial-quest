@@ -136,6 +136,89 @@ export type Database = {
         }
         Relationships: []
       }
+      user_financial_plans: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          is_active: boolean
+          notes: string | null
+          plan_data: Json
+          plan_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          plan_data: Json
+          plan_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          plan_data?: Json
+          plan_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_plan_progress: {
+        Row: {
+          completed: boolean
+          completed_at: string | null
+          created_at: string
+          id: string
+          notes: string | null
+          plan_id: string | null
+          step_category: string
+          step_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          plan_id?: string | null
+          step_category: string
+          step_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          plan_id?: string | null
+          step_category?: string
+          step_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_user_plan_progress_plan_id"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "user_financial_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
