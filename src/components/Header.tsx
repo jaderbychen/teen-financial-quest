@@ -67,7 +67,7 @@ const Header = ({
   }
   return <header className={`bg-background/80 backdrop-blur border-b ${className}`}>
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => navigate('/')}>
           <img src={alanCharacter} alt="Alan" className="w-8 h-8" />
           <span className="font-bold text-lg">Finance Buddy</span>
         </div>
