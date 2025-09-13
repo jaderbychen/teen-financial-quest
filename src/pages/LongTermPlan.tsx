@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { HelpCircle, DollarSign, CreditCard, TrendingUp, ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import alanCharacter from "@/assets/alan-character.png";
 
 interface StickyNote {
@@ -15,7 +15,7 @@ interface StickyNote {
 
 const LongTermPlan = () => {
   const navigate = useNavigate();
-  const [selectedHelp, setSelectedHelp] = useState<string | null>(null);
+  
 
   const stickyNotes: StickyNote[] = [
     // Savings
@@ -182,23 +182,21 @@ const LongTermPlan = () => {
                           <p className="text-sm">{note.content}</p>
                         </div>
                         
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="p-1 h-6 w-6 opacity-60 hover:opacity-100 transition-opacity"
-                          onClick={() => setSelectedHelp(selectedHelp === note.id ? null : note.id)}
-                        >
-                          <HelpCircle className="w-4 h-4" />
-                        </Button>
-                      </div>
-
-                      {/* Help Tooltip */}
-                      {selectedHelp === note.id && (
-                        <div className="absolute top-full left-0 right-0 mt-2 p-3 bg-white border border-border rounded-lg shadow-glow z-50 text-xs max-w-xs">
-                          <p className="text-foreground">{note.helpText}</p>
-                          <div className="absolute -top-2 left-4 w-4 h-4 bg-white border-l border-t border-border rotate-45"></div>
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="p-1 h-6 w-6 opacity-60 hover:opacity-100 transition-opacity"
+                            >
+                              <HelpCircle className="w-4 h-4" />
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent align="start" side="bottom" className="z-[9999] w-80 p-3">
+                            <p className="text-sm">{note.helpText}</p>
+                          </PopoverContent>
+                        </Popover>
                         </div>
-                      )}
                     </Card>
                   ))}
               </div>
