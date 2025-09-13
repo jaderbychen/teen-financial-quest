@@ -12,13 +12,29 @@ import alanCharacter from "@/assets/alan-character.png";
 const Index = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
 
   // Get current tab from URL parameters
   const getCurrentTab = () => {
     const searchParams = new URLSearchParams(location.search);
     return searchParams.get('tab') || 'dashboard';
   };
+
+  // Show loading state while checking authentication
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-hero flex items-center justify-center p-4">
+        <div className="text-center text-white">
+          <img 
+            src={alanCharacter} 
+            alt="Alan" 
+            className="w-24 h-24 mx-auto mb-4 animate-float"
+          />
+          <p className="text-lg">Loading your finance journey...</p>
+        </div>
+      </div>
+    );
+  }
 
   // If user is not authenticated, show the landing page
   if (!user) {
