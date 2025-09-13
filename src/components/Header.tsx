@@ -27,16 +27,17 @@ const Header = ({
     navigate('/');
   };
 
-  const handleTabChange = (value: string) => {
-    // Navigate to the main page with tab state managed internally
-    navigate('/');
-    // Dispatch custom event to notify the Index component of tab change
-    window.dispatchEvent(new CustomEvent('tabChange', { detail: value }));
+  const handleTabClick = (value: string) => {
+    // Navigate to the main page and pass tab state via URL params
+    const searchParams = new URLSearchParams();
+    searchParams.set('tab', value);
+    navigate(`/?${searchParams.toString()}`);
   };
 
   const getCurrentTab = () => {
-    // Since tabs are managed internally in Index component, default to dashboard
-    return 'dashboard';
+    // Get current tab from URL params
+    const searchParams = new URLSearchParams(location.search);
+    return searchParams.get('tab') || 'dashboard';
   };
 
   const getUserDisplayName = () => {
@@ -72,7 +73,7 @@ const Header = ({
         </div>
         
         {/* Navigation Tabs */}
-        <Tabs value={getCurrentTab()} onValueChange={handleTabChange} className="w-auto">
+        <Tabs value={getCurrentTab()} onValueChange={handleTabClick} className="w-auto">
           <TabsList className="grid grid-cols-2 h-10 p-1 bg-card border shadow-sm">
             <TabsTrigger value="dashboard" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
               🎯 Dashboard

@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { useState, useEffect } from "react";
+
 import Header from "@/components/Header";
 import Dashboard from "@/pages/Dashboard";
 import EducationContent from "@/components/EducationContent";
@@ -11,18 +11,14 @@ import alanCharacter from "@/assets/alan-character.png";
 
 const Index = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState("dashboard");
 
-  // Listen for tab change events from header
-  useEffect(() => {
-    const handleTabChange = (event: CustomEvent) => {
-      setActiveTab(event.detail);
-    };
-    
-    window.addEventListener('tabChange', handleTabChange as EventListener);
-    return () => window.removeEventListener('tabChange', handleTabChange as EventListener);
-  }, []);
+  // Get current tab from URL parameters
+  const getCurrentTab = () => {
+    const searchParams = new URLSearchParams(location.search);
+    return searchParams.get('tab') || 'dashboard';
+  };
 
   // If user is not authenticated, show the landing page
   if (!user) {
@@ -110,7 +106,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <div className="container mx-auto px-4 py-8">
-        <Tabs value={activeTab} className="w-full">
+        <Tabs value={getCurrentTab()} className="w-full">
           <TabsContent value="dashboard" className="mt-6">
             <Dashboard />
           </TabsContent>
