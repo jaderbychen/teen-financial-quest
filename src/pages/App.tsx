@@ -6,7 +6,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import Header from "@/components/Header";
 import Dashboard from "@/pages/Dashboard";
 import EducationContent from "@/components/EducationContent";
-import alanCharacter from "@/assets/alan-character.png";
+import alanVideo from "@/assets/alan-video.mp4";
 
 const AppPage = () => {
   const navigate = useNavigate();
@@ -24,10 +24,12 @@ const AppPage = () => {
     return (
       <div className="min-h-screen bg-gradient-hero flex items-center justify-center p-4">
         <div className="text-center text-white">
-          <img 
-            src={alanCharacter} 
-            alt="Alan" 
-            className="w-24 h-24 mx-auto mb-4 animate-float"
+          <video 
+            src={alanVideo} 
+            autoPlay 
+            loop 
+            muted 
+            className="w-24 h-24 mx-auto mb-4 animate-float rounded-full object-cover"
           />
           <p className="text-lg">Loading your finance journey...</p>
         </div>
