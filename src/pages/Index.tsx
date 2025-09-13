@@ -1,13 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import Header from "@/components/Header";
 import alanCharacter from "@/assets/alan-character.png";
 
 const Index = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-hero flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-hero">
+      <Header />
+      <div className="flex items-center justify-center p-4 min-h-[calc(100vh-80px)]">
       <div className="container max-w-4xl mx-auto text-center">
         {/* Hero Section */}
         <div className="space-y-8">
@@ -58,17 +63,28 @@ const Index = () => {
             </div>
 
             {/* CTA Button */}
-            <div className="mt-12">
+            <div className="mt-12 space-y-4">
               <Button 
-                onClick={() => navigate("/challenge")}
+                onClick={() => navigate(user ? "/challenge" : "/auth")}
                 size="lg"
                 className="bg-white text-primary hover:bg-white/90 px-8 py-4 text-lg font-semibold shadow-glow transform transition-all hover:scale-105"
               >
-                Start Your Journey with Alan ✨
+                {user ? "Continue Your Journey ✨" : "Start Your Journey with Alan ✨"}
               </Button>
+              {!user && (
+                <p className="text-white/80 text-sm">
+                  Already have an account? <button 
+                    onClick={() => navigate("/auth")} 
+                    className="underline hover:text-white"
+                  >
+                    Sign in here
+                  </button>
+                </p>
+              )}
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
