@@ -1,78 +1,57 @@
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, User, Settings, LayoutDashboard } from 'lucide-react';
+import { LogOut, User, Settings } from 'lucide-react';
 import alanCharacter from '@/assets/alan-character.png';
-
 interface HeaderProps {
   className?: string;
 }
-
-const Header = ({ className = "" }: HeaderProps) => {
-  const { user, signOut } = useAuth();
-  const { profile } = useProfile();
+const Header = ({
+  className = ""
+}: HeaderProps) => {
+  const {
+    user,
+    signOut
+  } = useAuth();
+  const {
+    profile
+  } = useProfile();
   const navigate = useNavigate();
-
   const handleSignOut = async () => {
     await signOut();
     navigate('/');
   };
-
   const getUserDisplayName = () => {
     if (profile?.display_name) return profile.display_name;
     if (user?.user_metadata?.display_name) return user.user_metadata.display_name;
     if (user?.email) return user.email.split('@')[0];
     return 'User';
   };
-
   const getUserInitials = () => {
     const displayName = getUserDisplayName();
     return displayName.slice(0, 2).toUpperCase();
   };
-
   if (!user) {
-    return (
-      <header className={`bg-background/80 backdrop-blur border-b ${className}`}>
+    return <header className={`bg-background/80 backdrop-blur border-b ${className}`}>
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img 
-              src={alanCharacter} 
-              alt="Alan" 
-              className="w-8 h-8"
-            />
+            <img src={alanCharacter} alt="Alan" className="w-8 h-8" />
             <span className="font-bold text-lg">Finance Buddy</span>
           </div>
           
-          <Button 
-            onClick={() => navigate('/auth')}
-            variant="outline"
-          >
+          <Button onClick={() => navigate('/auth')} variant="outline">
             Sign In
           </Button>
         </div>
-      </header>
-    );
+      </header>;
   }
-
-  return (
-    <header className={`bg-background/80 backdrop-blur border-b ${className}`}>
+  return <header className={`bg-background/80 backdrop-blur border-b ${className}`}>
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <img 
-            src={alanCharacter} 
-            alt="Alan" 
-            className="w-8 h-8"
-          />
+          <img src={alanCharacter} alt="Alan" className="w-8 h-8" />
           <span className="font-bold text-lg">Finance Buddy</span>
         </div>
         
@@ -99,19 +78,12 @@ const Header = ({ className = "" }: HeaderProps) => {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate('/dashboard')}>
-              <LayoutDashboard className="mr-2 h-4 w-4" />
-              <span>Dashboard</span>
-            </DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate('/profile')}>
               <User className="mr-2 h-4 w-4" />
               <span>Profile</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate('/settings')}>
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
+            
+            
             <DropdownMenuItem onClick={handleSignOut}>
               <LogOut className="mr-2 h-4 w-4" />
               <span>Sign out</span>
@@ -119,8 +91,6 @@ const Header = ({ className = "" }: HeaderProps) => {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    </header>
-  );
+    </header>;
 };
-
 export default Header;
