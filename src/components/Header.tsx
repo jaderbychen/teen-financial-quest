@@ -78,9 +78,9 @@ const Header = ({
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate('/profile')}>
+            <DropdownMenuItem onClick={() => navigate('/')}>
               <User className="mr-2 h-4 w-4" />
-              <span>Profile</span>
+              <span>Dashboard</span>
             </DropdownMenuItem>
             
             
