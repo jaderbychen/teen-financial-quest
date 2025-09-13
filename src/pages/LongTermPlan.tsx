@@ -578,7 +578,7 @@ const LongTermPlan = () => {
                                     size="sm"
                                     className="text-xs px-2 py-1 h-auto opacity-80 hover:opacity-100 transition-opacity"
                                   >
-                                    Learn about it
+                                    Learn
                                   </Button>
                                 </PopoverTrigger>
                                 <PopoverContent align="start" side="bottom" className="z-[9999] w-80 p-3">
