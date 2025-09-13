@@ -10,279 +10,129 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.5"
+    PostgrestVersion: "13.0.4"
   }
   public: {
     Tables: {
-      challenge_analyses: {
+      "Application Deadline": {
         Row: {
-          ai_insights: Json | null
-          analysis_summary: string
-          challenge_id: string
-          created_at: string
-          id: string
-          todo_items: Json | null
-          updated_at: string
-          user_id: string
+          "#": number | null
+          college_uid: string | null
+          EA: string | null
+          "ED 1": string | null
+          "ED 2": string | null
+          RD: string | null
+          REA: string | null
+          学校: string
         }
         Insert: {
-          ai_insights?: Json | null
-          analysis_summary: string
-          challenge_id: string
-          created_at?: string
-          id?: string
-          todo_items?: Json | null
-          updated_at?: string
-          user_id: string
+          "#"?: number | null
+          college_uid?: string | null
+          EA?: string | null
+          "ED 1"?: string | null
+          "ED 2"?: string | null
+          RD?: string | null
+          REA?: string | null
+          学校: string
         }
         Update: {
-          ai_insights?: Json | null
-          analysis_summary?: string
-          challenge_id?: string
-          created_at?: string
-          id?: string
-          todo_items?: Json | null
-          updated_at?: string
-          user_id?: string
+          "#"?: number | null
+          college_uid?: string | null
+          EA?: string | null
+          "ED 1"?: string | null
+          "ED 2"?: string | null
+          RD?: string | null
+          REA?: string | null
+          学校?: string
         }
         Relationships: [
           {
-            foreignKeyName: "fk_analyses_challenge_id"
-            columns: ["challenge_id"]
+            foreignKeyName: "fk_application_deadline_college"
+            columns: ["college_uid"]
             isOneToOne: false
-            referencedRelation: "financial_challenges"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "fk_analyses_user_id"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
+            referencedRelation: "College Info"
+            referencedColumns: ["College_UID"]
           },
         ]
       }
-      educational_content: {
+      "College Info": {
         Row: {
-          category: string
-          content: string
-          created_at: string
-          difficulty_level: string | null
-          estimated_read_time: number | null
-          id: string
-          tags: string[] | null
-          title: string
-          updated_at: string
+          College_UID: string
+          变化: string | null
+          学校名称: string | null
+          学费: string | null
+          所在州: string | null
+          排名: number | null
+          留学生比例: number | null
+          英文名: string | null
         }
         Insert: {
-          category: string
-          content: string
-          created_at?: string
-          difficulty_level?: string | null
-          estimated_read_time?: number | null
-          id?: string
-          tags?: string[] | null
-          title: string
-          updated_at?: string
+          College_UID?: string
+          变化?: string | null
+          学校名称?: string | null
+          学费?: string | null
+          所在州?: string | null
+          排名?: number | null
+          留学生比例?: number | null
+          英文名?: string | null
         }
         Update: {
-          category?: string
-          content?: string
-          created_at?: string
-          difficulty_level?: string | null
-          estimated_read_time?: number | null
-          id?: string
-          tags?: string[] | null
-          title?: string
-          updated_at?: string
+          College_UID?: string
+          变化?: string | null
+          学校名称?: string | null
+          学费?: string | null
+          所在州?: string | null
+          排名?: number | null
+          留学生比例?: number | null
+          英文名?: string | null
         }
         Relationships: []
       }
-      financial_challenges: {
+      profiles: {
         Row: {
-          challenge_category: string
-          challenge_text: string
           created_at: string
+          display_name: string | null
+          email: string | null
           id: string
-          status: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
-          challenge_category: string
-          challenge_text: string
           created_at?: string
+          display_name?: string | null
+          email?: string | null
           id?: string
-          status?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
-          challenge_category?: string
-          challenge_text?: string
           created_at?: string
+          display_name?: string | null
+          email?: string | null
           id?: string
-          status?: string | null
           updated_at?: string
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "fk_challenges_user_id"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
-      financial_plans: {
+      user_college_lists: {
         Row: {
-          challenge_analysis_id: string
-          created_at: string
-          description: string | null
+          added_at: string
+          college_uid: string
           id: string
-          status: string | null
-          target_timeline_years: number | null
-          title: string
-          updated_at: string
           user_id: string
         }
         Insert: {
-          challenge_analysis_id: string
-          created_at?: string
-          description?: string | null
+          added_at?: string
+          college_uid: string
           id?: string
-          status?: string | null
-          target_timeline_years?: number | null
-          title?: string
-          updated_at?: string
           user_id: string
         }
         Update: {
-          challenge_analysis_id?: string
-          created_at?: string
-          description?: string | null
+          added_at?: string
+          college_uid?: string
           id?: string
-          status?: string | null
-          target_timeline_years?: number | null
-          title?: string
-          updated_at?: string
           user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "fk_plans_analysis_id"
-            columns: ["challenge_analysis_id"]
-            isOneToOne: false
-            referencedRelation: "challenge_analyses"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "fk_plans_user_id"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      plan_items: {
-        Row: {
-          category: string
-          color: string | null
-          created_at: string
-          description: string | null
-          educational_content_id: string | null
-          financial_plan_id: string
-          id: string
-          position_x: number | null
-          position_y: number | null
-          priority: number | null
-          status: string | null
-          target_amount: number | null
-          target_date: string | null
-          title: string
-          updated_at: string
-        }
-        Insert: {
-          category: string
-          color?: string | null
-          created_at?: string
-          description?: string | null
-          educational_content_id?: string | null
-          financial_plan_id: string
-          id?: string
-          position_x?: number | null
-          position_y?: number | null
-          priority?: number | null
-          status?: string | null
-          target_amount?: number | null
-          target_date?: string | null
-          title: string
-          updated_at?: string
-        }
-        Update: {
-          category?: string
-          color?: string | null
-          created_at?: string
-          description?: string | null
-          educational_content_id?: string | null
-          financial_plan_id?: string
-          id?: string
-          position_x?: number | null
-          position_y?: number | null
-          priority?: number | null
-          status?: string | null
-          target_amount?: number | null
-          target_date?: string | null
-          title?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "fk_items_educational_content"
-            columns: ["educational_content_id"]
-            isOneToOne: false
-            referencedRelation: "educational_content"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "fk_items_plan_id"
-            columns: ["financial_plan_id"]
-            isOneToOne: false
-            referencedRelation: "financial_plans"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      users: {
-        Row: {
-          age: number | null
-          avatar_url: string | null
-          created_at: string
-          email: string
-          full_name: string | null
-          id: string
-          updated_at: string
-        }
-        Insert: {
-          age?: number | null
-          avatar_url?: string | null
-          created_at?: string
-          email: string
-          full_name?: string | null
-          id?: string
-          updated_at?: string
-        }
-        Update: {
-          age?: number | null
-          avatar_url?: string | null
-          created_at?: string
-          email?: string
-          full_name?: string | null
-          id?: string
-          updated_at?: string
         }
         Relationships: []
       }
