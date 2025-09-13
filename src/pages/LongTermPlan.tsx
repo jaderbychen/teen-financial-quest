@@ -593,7 +593,7 @@ const LongTermPlan = () => {
                                 className="text-xs px-2 py-1 h-auto flex items-center gap-1"
                               >
                                 <Target className="w-3 h-3" />
-                                Take Actions
+                                Actions
                               </Button>
                             </div>
                           </div>
