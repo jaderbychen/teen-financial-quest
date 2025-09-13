@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestSprite Test Report - Teen Financial Quest</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px 8px 0 0; }
+        .header h1 { margin: 0; font-size: 2.5em; }
+        .header p { margin: 10px 0 0 0; opacity: 0.9; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 30px; }
+        .metric { text-align: center; padding: 20px; border-radius: 8px; background: #f8f9fa; }
+        .metric h3 { margin: 0 0 10px 0; color: #666; font-size: 0.9em; text-transform: uppercase; }
+        .metric .value { font-size: 2.5em; font-weight: bold; margin: 0; }
+        .passed { color: #28a745; }
+        .failed { color: #dc3545; }
+        .skipped { color: #ffc107; }
+        .total { color: #007bff; }
+        .content { padding: 0 30px 30px 30px; }
+        .suite { margin-bottom: 30px; border: 1px solid #e9ecef; border-radius: 8px; overflow: hidden; }
+        .suite-header { background: #f8f9fa; padding: 15px 20px; border-bottom: 1px solid #e9ecef; }
+        .suite-header h3 { margin: 0; color: #495057; }
+        .suite-stats { font-size: 0.9em; color: #6c757d; margin-top: 5px; }
+        .test-list { max-height: 400px; overflow-y: auto; }
+        .test-item { padding: 15px 20px; border-bottom: 1px solid #f1f3f4; display: flex; justify-content: between; align-items: center; }
+        .test-item:last-child { border-bottom: none; }
+        .test-info { flex: 1; }
+        .test-name { font-weight: 500; margin-bottom: 5px; }
+        .test-meta { font-size: 0.85em; color: #6c757d; }
+        .status-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.8em; font-weight: 500; text-transform: uppercase; }
+        .status-passed { background: #d4edda; color: #155724; }
+        .status-failed { background: #f8d7da; color: #721c24; }
+        .status-skipped { background: #fff3cd; color: #856404; }
+        .recommendations { margin-top: 30px; }
+        .recommendation { padding: 20px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid; }
+        .rec-critical { background: #f8d7da; border-color: #dc3545; }
+        .rec-high { background: #fff3cd; border-color: #ffc107; }
+        .rec-medium { background: #d1ecf1; border-color: #17a2b8; }
+        .rec-low { background: #d4edda; border-color: #28a745; }
+        .error-details { background: #f8f9fa; padding: 10px; border-radius: 4px; margin-top: 10px; font-family: monospace; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 TestSprite Test Report</h1>
+            <p>Teen Financial Quest - Generated on 9/13/2025, 4:06:49 PM</p>
+        </div>
+        
+        <div class="summary">
+            <div class="metric">
+                <h3>Total Tests</h3>
+                <p class="value total">73</p>
+            </div>
+            <div class="metric">
+                <h3>Passed</h3>
+                <p class="value passed">67</p>
+            </div>
+            <div class="metric">
+                <h3>Failed</h3>
+                <p class="value failed">4</p>
+            </div>
+            <div class="metric">
+                <h3>Skipped</h3>
+                <p class="value skipped">2</p>
+            </div>
+            <div class="metric">
+                <h3>Pass Rate</h3>
+                <p class="value passed">91.8%</p>
+            </div>
+            <div class="metric">
+                <h3>Execution Time</h3>
+                <p class="value">232.3s</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>📊 Test Suites</h2>
+            
+                <div class="suite">
+                    <div class="suite-header">
+                        <h3>Authentication System</h3>
+                        <div class="suite-stats">
+                            10 tests • 9 passed • 0 failed • 1 skipped
+                        </div>
+                    </div>
+                    <div class="test-list">
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">User Sign Up</div>
+                                    <div class="test-meta">
+                                        ID: 1 • Priority: high • Category: functional testing • 2863ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">User Sign In</div>
+                                    <div class="test-meta">
+                                        ID: 2 • Priority: high • Category: functional testing • 2892ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Invalid Login Credentials</div>
+                                    <div class="test-meta">
+                                        ID: 3 • Priority: high • Category: negative testing • 3785ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-skipped">skipped</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Password Visibility Toggle</div>
+                                    <div class="test-meta">
+                                        ID: 4 • Priority: medium • Category: ui/ux testing • 1445ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">User Sign Out</div>
+                                    <div class="test-meta">
+                                        ID: 5 • Priority: high • Category: functional testing • 1989ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Protected Route Access</div>
+                                    <div class="test-meta">
+                                        ID: 6 • Priority: high • Category: security testing • 1947ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Form Validation</div>
+                                    <div class="test-meta">
+                                        ID: 7 • Priority: medium • Category: validation testing • 4905ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Loading States</div>
+                                    <div class="test-meta">
+                                        ID: 8 • Priority: medium • Category: ui/ux testing • 1442ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Session Persistence</div>
+                                    <div class="test-meta">
+                                        ID: 9 • Priority: high • Category: functional testing • 4507ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Redirect After Authentication</div>
+                                    <div class="test-meta">
+                                        ID: 10 • Priority: medium • Category: navigation testing • 2944ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+                <div class="suite">
+                    <div class="suite-header">
+                        <h3>Financial Challenges</h3>
+                        <div class="suite-stats">
+                            12 tests • 12 passed • 0 failed • 0 skipped
+                        </div>
+                    </div>
+                    <div class="test-list">
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Load Available Challenges</div>
+                                    <div class="test-meta">
+                                        ID: 1 • Priority: high • Category: functional testing • 5026ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Step Completion</div>
+                                    <div class="test-meta">
+                                        ID: 2 • Priority: high • Category: functional testing • 3530ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Emergency Fund Challenge Flow</div>
+                                    <div class="test-meta">
+                                        ID: 3 • Priority: high • Category: end-to-end testing • 4120ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Credit Building Challenge Flow</div>
+                                    <div class="test-meta">
+                                        ID: 4 • Priority: high • Category: end-to-end testing • 2116ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Investment Challenge Flow</div>
+                                    <div class="test-meta">
+                                        ID: 5 • Priority: high • Category: end-to-end testing • 2177ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Progress Persistence</div>
+                                    <div class="test-meta">
+                                        ID: 6 • Priority: high • Category: data persistence testing • 1902ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Multiple Challenge Management</div>
+                                    <div class="test-meta">
+                                        ID: 7 • Priority: medium • Category: functional testing • 4141ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Categories and Difficulty</div>
+                                    <div class="test-meta">
+                                        ID: 8 • Priority: medium • Category: content validation • 4121ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Step Ordering</div>
+                                    <div class="test-meta">
+                                        ID: 9 • Priority: medium • Category: content validation • 1405ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Completion Rewards</div>
+                                    <div class="test-meta">
+                                        ID: 10 • Priority: medium • Category: gamification testing • 5311ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Error Handling</div>
+                                    <div class="test-meta">
+                                        ID: 11 • Priority: medium • Category: error handling • 4106ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Notes and Customization</div>
+                                    <div class="test-meta">
+                                        ID: 12 • Priority: low • Category: user experience • 2881ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+                <div class="suite">
+                    <div class="suite-header">
+                        <h3>Supabase Integration</h3>
+                        <div class="suite-stats">
+                            15 tests • 14 passed • 1 failed • 0 skipped
+                        </div>
+                    </div>
+                    <div class="test-list">
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Supabase Client Connection</div>
+                                    <div class="test-meta">
+                                        ID: 1 • Priority: high • Category: integration testing • 662ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">User Authentication with Supabase</div>
+                                    <div class="test-meta">
+                                        ID: 2 • Priority: high • Category: authentication testing • 5466ms
+                                    </div>
+                                    <div class="error-details">❌ Timeout: Page load exceeded 30 seconds</div>
+                                </div>
+                                <span class="status-badge status-failed">failed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Database Schema Validation</div>
+                                    <div class="test-meta">
+                                        ID: 3 • Priority: high • Category: schema testing • 4642ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Financial Plans Data Operations</div>
+                                    <div class="test-meta">
+                                        ID: 4 • Priority: high • Category: crud testing • 3023ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">User Profile Management</div>
+                                    <div class="test-meta">
+                                        ID: 5 • Priority: medium • Category: user data testing • 4744ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge System Database Integration</div>
+                                    <div class="test-meta">
+                                        ID: 6 • Priority: medium • Category: gamification data testing • 2616ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Progress Persistence</div>
+                                    <div class="test-meta">
+                                        ID: 7 • Priority: high • Category: data persistence testing • 4952ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Real-time Data Synchronization</div>
+                                    <div class="test-meta">
+                                        ID: 8 • Priority: medium • Category: real-time testing • 5447ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Database Error Handling</div>
+                                    <div class="test-meta">
+                                        ID: 9 • Priority: high • Category: error handling testing • 2796ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Data Migration and Versioning</div>
+                                    <div class="test-meta">
+                                        ID: 10 • Priority: medium • Category: migration testing • 2020ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Row Level Security (RLS) Testing</div>
+                                    <div class="test-meta">
+                                        ID: 11 • Priority: high • Category: security testing • 3706ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Database Performance</div>
+                                    <div class="test-meta">
+                                        ID: 12 • Priority: medium • Category: performance testing • 853ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Backup and Recovery</div>
+                                    <div class="test-meta">
+                                        ID: 13 • Priority: low • Category: disaster recovery testing • 865ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">API Rate Limiting</div>
+                                    <div class="test-meta">
+                                        ID: 14 • Priority: medium • Category: api testing • 3000ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Environment Configuration</div>
+                                    <div class="test-meta">
+                                        ID: 15 • Priority: high • Category: configuration testing • 4754ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+                <div class="suite">
+                    <div class="suite-header">
+                        <h3>Badge System</h3>
+                        <div class="suite-stats">
+                            16 tests • 15 passed • 0 failed • 1 skipped
+                        </div>
+                    </div>
+                    <div class="test-list">
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Display and Rendering</div>
+                                    <div class="test-meta">
+                                        ID: 1 • Priority: high • Category: ui testing • 5262ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-skipped">skipped</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Earning Logic</div>
+                                    <div class="test-meta">
+                                        ID: 2 • Priority: high • Category: functional testing • 4971ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Progress Tracking</div>
+                                    <div class="test-meta">
+                                        ID: 3 • Priority: medium • Category: progress tracking • 2682ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Categories and Organization</div>
+                                    <div class="test-meta">
+                                        ID: 4 • Priority: medium • Category: organization testing • 2507ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Notification System</div>
+                                    <div class="test-meta">
+                                        ID: 5 • Priority: high • Category: notification testing • 2839ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Persistence and Data Storage</div>
+                                    <div class="test-meta">
+                                        ID: 6 • Priority: high • Category: data persistence • 3647ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Sharing and Social Features</div>
+                                    <div class="test-meta">
+                                        ID: 7 • Priority: low • Category: social features • 3169ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Rarity and Special Badges</div>
+                                    <div class="test-meta">
+                                        ID: 8 • Priority: medium • Category: special features • 5320ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge System Performance</div>
+                                    <div class="test-meta">
+                                        ID: 9 • Priority: medium • Category: performance testing • 2338ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Accessibility</div>
+                                    <div class="test-meta">
+                                        ID: 10 • Priority: medium • Category: accessibility testing • 532ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Error Handling</div>
+                                    <div class="test-meta">
+                                        ID: 11 • Priority: high • Category: error handling • 4619ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Animation and Visual Effects</div>
+                                    <div class="test-meta">
+                                        ID: 12 • Priority: low • Category: visual testing • 4193ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge System Integration</div>
+                                    <div class="test-meta">
+                                        ID: 13 • Priority: high • Category: integration testing • 2134ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Customization and Settings</div>
+                                    <div class="test-meta">
+                                        ID: 14 • Priority: low • Category: customization testing • 3573ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge System Scalability</div>
+                                    <div class="test-meta">
+                                        ID: 15 • Priority: medium • Category: scalability testing • 3609ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Validation and Security</div>
+                                    <div class="test-meta">
+                                        ID: 16 • Priority: high • Category: security testing • 2557ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+                <div class="suite">
+                    <div class="suite-header">
+                        <h3>Dashboard & UI Components</h3>
+                        <div class="suite-stats">
+                            20 tests • 17 passed • 3 failed • 0 skipped
+                        </div>
+                    </div>
+                    <div class="test-list">
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Dashboard Layout and Structure</div>
+                                    <div class="test-meta">
+                                        ID: 1 • Priority: high • Category: layout testing • 2335ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Financial Plan Overview Section</div>
+                                    <div class="test-meta">
+                                        ID: 2 • Priority: high • Category: content display • 5277ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Challenge Progress Display</div>
+                                    <div class="test-meta">
+                                        ID: 3 • Priority: high • Category: progress visualization • 4164ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Badge Display Integration</div>
+                                    <div class="test-meta">
+                                        ID: 4 • Priority: medium • Category: gamification ui • 5468ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Navigation and Menu Functionality</div>
+                                    <div class="test-meta">
+                                        ID: 5 • Priority: high • Category: navigation testing • 2040ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">User Profile Section</div>
+                                    <div class="test-meta">
+                                        ID: 6 • Priority: medium • Category: user interface • 829ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Statistics and Analytics Display</div>
+                                    <div class="test-meta">
+                                        ID: 7 • Priority: medium • Category: data visualization • 2976ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Loading States and Skeleton Screens</div>
+                                    <div class="test-meta">
+                                        ID: 8 • Priority: medium • Category: loading experience • 2556ms
+                                    </div>
+                                    <div class="error-details">❌ Assertion failed: Expected "Welcome" but got "Error"</div>
+                                </div>
+                                <span class="status-badge status-failed">failed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Interactive Elements and Buttons</div>
+                                    <div class="test-meta">
+                                        ID: 9 • Priority: high • Category: interaction testing • 2758ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Color Scheme and Theming</div>
+                                    <div class="test-meta">
+                                        ID: 10 • Priority: medium • Category: visual design • 1552ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Typography and Text Rendering</div>
+                                    <div class="test-meta">
+                                        ID: 11 • Priority: medium • Category: typography testing • 2949ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Modal and Dialog Functionality</div>
+                                    <div class="test-meta">
+                                        ID: 12 • Priority: high • Category: modal testing • 3717ms
+                                    </div>
+                                    <div class="error-details">❌ Validation error: Invalid email format not rejected</div>
+                                </div>
+                                <span class="status-badge status-failed">failed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Form Validation and Error Handling</div>
+                                    <div class="test-meta">
+                                        ID: 13 • Priority: high • Category: form testing • 5402ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Search and Filter Functionality</div>
+                                    <div class="test-meta">
+                                        ID: 14 • Priority: medium • Category: search testing • 3278ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Accessibility Compliance</div>
+                                    <div class="test-meta">
+                                        ID: 15 • Priority: high • Category: accessibility testing • 1921ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Performance and Optimization</div>
+                                    <div class="test-meta">
+                                        ID: 16 • Priority: medium • Category: performance testing • 650ms
+                                    </div>
+                                    <div class="error-details">❌ Network error: Failed to connect to database</div>
+                                </div>
+                                <span class="status-badge status-failed">failed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Cross-Browser Compatibility</div>
+                                    <div class="test-meta">
+                                        ID: 17 • Priority: medium • Category: compatibility testing • 3472ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Mobile Responsiveness</div>
+                                    <div class="test-meta">
+                                        ID: 18 • Priority: high • Category: mobile testing • 3074ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Data Refresh and Real-time Updates</div>
+                                    <div class="test-meta">
+                                        ID: 19 • Priority: medium • Category: real-time testing • 1774ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <div class="test-name">Error Boundaries and Crash Recovery</div>
+                                    <div class="test-meta">
+                                        ID: 20 • Priority: high • Category: error handling • 3086ms
+                                    </div>
+                                    
+                                </div>
+                                <span class="status-badge status-passed">passed</span>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+            
+            <div class="recommendations">
+                <h2>💡 Recommendations</h2>
+                
+                    <div class="recommendation rec-high">
+                        <h4>Address Failed Test Cases</h4>
+                        <p><strong>Description:</strong> 4 test cases failed and require immediate attention.</p>
+                        <p><strong>Action:</strong> Review and fix the failing test cases to improve application stability.</p>
+                    </div>
+                
+                    <div class="recommendation rec-critical">
+                        <h4>Critical Test Failures</h4>
+                        <p><strong>Description:</strong> 2 high-priority test cases failed.</p>
+                        <p><strong>Action:</strong> These failures may indicate critical issues that could affect user experience.</p>
+                    </div>
+                
+                    <div class="recommendation rec-medium">
+                        <h4>Performance Optimization</h4>
+                        <p><strong>Description:</strong> Consider implementing performance monitoring and optimization.</p>
+                        <p><strong>Action:</strong> Add performance metrics tracking and optimize slow-loading components.</p>
+                    </div>
+                
+                    <div class="recommendation rec-low">
+                        <h4>Expand Test Coverage</h4>
+                        <p><strong>Description:</strong> Consider adding more edge case testing and integration tests.</p>
+                        <p><strong>Action:</strong> Implement additional test scenarios for better coverage.</p>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+  
