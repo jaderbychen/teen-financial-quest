@@ -75,12 +75,15 @@ const Header = ({
         {/* Navigation Tabs - only show for authenticated users */}
         {user && (
           <Tabs value={getCurrentTab()} onValueChange={handleTabClick} className="w-auto">
-            <TabsList className="grid grid-cols-2 h-10 p-1 bg-card border shadow-sm">
+            <TabsList className="grid grid-cols-3 h-10 p-1 bg-card border shadow-sm">
               <TabsTrigger value="dashboard" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
                 🎯 Dashboard
               </TabsTrigger>
               <TabsTrigger value="education" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
                 📚 Education
+              </TabsTrigger>
+              <TabsTrigger value="badges" className="flex items-center gap-2 h-8 px-4 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">
+                🏆 Badges
               </TabsTrigger>
             </TabsList>
           </Tabs>

@@ -6,6 +6,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import Header from "@/components/Header";
 import Dashboard from "@/pages/Dashboard";
 import EducationContent from "@/components/EducationContent";
+import { BadgesContent } from "@/components/BadgesContent";
 import alanVideo from "@/assets/alan-video.mp4";
 
 const AppPage = () => {
@@ -56,6 +57,12 @@ const AppPage = () => {
                   </p>
                 </div>
                 <EducationContent />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="badges" className="mt-6">
+              <div className="max-w-6xl mx-auto">
+                <BadgesContent />
               </div>
             </TabsContent>
           </Tabs>
