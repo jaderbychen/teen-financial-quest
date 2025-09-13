@@ -115,11 +115,11 @@ const Index = () => {
 
         {/* Main Tabs */}
         <Tabs defaultValue="dashboard" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 max-w-md mx-auto mb-8">
-            <TabsTrigger value="dashboard" className="flex items-center gap-2">
+          <TabsList className="grid w-full grid-cols-2 max-w-lg mx-auto mb-8 h-14 p-2 bg-card border shadow-lg">
+            <TabsTrigger value="dashboard" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
               🎯 Dashboard
             </TabsTrigger>
-            <TabsTrigger value="education" className="flex items-center gap-2">
+            <TabsTrigger value="education" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
               📚 Education
             </TabsTrigger>
           </TabsList>
