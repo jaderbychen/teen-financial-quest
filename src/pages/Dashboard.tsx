@@ -64,24 +64,14 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <ProtectedRoute>
-        <div className="min-h-screen bg-background">
-          <Header />
-          <div className="container mx-auto px-4 py-8">
-            <div className="text-center">
-              <div className="animate-pulse">Loading your dashboard...</div>
-            </div>
-          </div>
-        </div>
-      </ProtectedRoute>
+      <div className="text-center py-12">
+        <div className="animate-pulse">Loading your dashboard...</div>
+      </div>
     );
   }
 
   return (
-    <ProtectedRoute>
-      <div className="min-h-screen bg-background">
-        <Header />
-        <div className="container mx-auto px-4 py-8">
+    <div className="space-y-8">
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Your Financial Dashboard</h1>
@@ -242,9 +232,7 @@ const Dashboard = () => {
               })}
             </div>
           )}
-        </div>
-      </div>
-    </ProtectedRoute>
+    </div>
   );
 };
 
