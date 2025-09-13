@@ -194,9 +194,9 @@ const LongTermPlan = () => {
 
                       {/* Help Tooltip */}
                       {selectedHelp === note.id && (
-                        <div className="absolute top-full left-0 right-0 mt-2 p-3 bg-card border border-border rounded-lg shadow-card z-10 text-xs">
-                          <p>{note.helpText}</p>
-                          <div className="absolute -top-2 left-4 w-4 h-4 bg-card border-l border-t border-border rotate-45"></div>
+                        <div className="absolute top-full left-0 right-0 mt-2 p-3 bg-white border border-border rounded-lg shadow-glow z-50 text-xs max-w-xs">
+                          <p className="text-foreground">{note.helpText}</p>
+                          <div className="absolute -top-2 left-4 w-4 h-4 bg-white border-l border-t border-border rotate-45"></div>
                         </div>
                       )}
                     </Card>
