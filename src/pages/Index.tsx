@@ -98,32 +98,37 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <div className="container mx-auto px-4 py-8">
-        {/* Welcome Header */}
-        <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
+        {/* Header with Navigation */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-4">
             <img 
               src={alanCharacter} 
               alt="Alan - Your Finance Assistant" 
-              className="w-20 h-20 animate-float drop-shadow-glow rounded-full"
+              className="w-16 h-16 animate-float drop-shadow-glow rounded-full"
             />
+            <div>
+              <h1 className="text-2xl font-bold">Finance Buddy</h1>
+              <p className="text-muted-foreground text-sm">
+                Continue your financial journey with Alan
+              </p>
+            </div>
           </div>
-          <h1 className="text-3xl font-bold mb-2">Welcome back!</h1>
-          <p className="text-muted-foreground">
-            Continue your financial journey with Alan
-          </p>
+          
+          {/* Navigation Tabs */}
+          <Tabs defaultValue="dashboard" className="w-auto">
+            <TabsList className="grid grid-cols-2 h-12 p-1 bg-card border shadow-lg">
+              <TabsTrigger value="dashboard" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
+                🎯 Dashboard
+              </TabsTrigger>
+              <TabsTrigger value="education" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
+                📚 Education
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
 
-        {/* Main Tabs */}
+        {/* Tab Content */}
         <Tabs defaultValue="dashboard" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 max-w-lg mx-auto mb-8 h-14 p-2 bg-card border shadow-lg">
-            <TabsTrigger value="dashboard" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
-              🎯 Dashboard
-            </TabsTrigger>
-            <TabsTrigger value="education" className="flex items-center gap-2 h-10 px-6 text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md transition-all">
-              📚 Education
-            </TabsTrigger>
-          </TabsList>
-
           <TabsContent value="dashboard" className="mt-6">
             <Dashboard />
           </TabsContent>
